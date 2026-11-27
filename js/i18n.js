@@ -1,85 +1,125 @@
 /* =========================================================
    i18n FR / EN — JavaScript natif, sans dépendance
    ---------------------------------------------------------
-   Principe :
-   - Le FRANÇAIS reste écrit directement dans le HTML (source de vérité).
-   - Chaque élément traduisible porte un attribut data-i18n="cle".
-   - Les attributs (aria-label, alt, title...) utilisent :
-       data-i18n-attr="aria-label:cle;alt:autre.cle"
-   - En anglais, si une clé existe dans I18N.en elle est appliquée,
-     sinon le texte français d'origine est conservé (pas de trou dans la page).
-   => Pour traduire un nouveau texte : ajouter data-i18n="ma.cle"
-      dans le HTML puis "ma.cle": "..." dans I18N.en ci-dessous.
+   - Le FRANÇAIS reste écrit dans le HTML (source de vérité).
+   - Élément traduisible : data-i18n="cle"
+   - Attributs traduisibles : data-i18n-attr="aria-label:cle;alt:autre.cle"
+   - En anglais : si la clé existe dans I18N.en, elle est appliquée,
+     sinon le texte français d'origine reste affiché.
+   => Pour traduire un texte : repérer sa clé data-i18n dans le HTML
+      et ajouter "cle": "texte EN" dans I18N.en ci-dessous.
    ========================================================= */
 
 const I18N = {
-  // Surcharges FR optionnelles (le HTML suffit normalement).
   fr: {},
 
   en: {
-    /* --- Méta / titres d'onglet --- */
-    'meta.title.index': 'Luderic Brosse Portfolio',
-    'meta.title.reseaux': 'Networking',
-    'meta.title.dev': 'Development',
-    'meta.title.telecom': 'Telecommunications',
-    'meta.title.com': 'Personal projects',
+    /* --- Titres d'onglet --- */
+    'meta.title': 'Luderic Brosse Portfolio',
+    'meta.title.cyber': 'Cybersecurity projects | Luderic Brosse',
+    'meta.title.dev': 'Development projects | Luderic Brosse',
+    'meta.title.reseaux': 'Networking projects | Luderic Brosse',
+    'meta.title.telecom': 'Telecommunications projects | Luderic Brosse',
+    'meta.title.nontech': 'Communication projects | Luderic Brosse',
+    'meta.title.certif': 'Certifications | Luderic Brosse',
 
-    /* --- Contrôles d'interface --- */
+    /* --- Contrôles --- */
     'ui.skip': 'Skip to content',
     'ui.menu': 'Open or close the menu',
     'ui.theme': 'Toggle light / dark theme',
     'ui.lang': 'Choose language',
     'ui.toTop': 'Back to top',
-    'ui.cv': 'My CV',
-    'ui.openProject': 'Open the project (new tab)',
-    'ui.openCategory': 'See the projects',
-    'ui.phone': 'Call',
+    'ui.logoAlt': 'Luderic Brosse logo',
+    'ui.home': 'Home page',
 
-    /* --- Navigation --- */
+    /* --- Navigation accueil --- */
     'nav.label': 'Main navigation',
     'nav.home': 'Home',
     'nav.about': 'About me',
-    'nav.journey': 'My background',
-    'nav.portfolio': 'My portfolio',
+    'nav.cyber': 'Cyber specialisation',
+    'nav.skills': 'Skills',
+    'nav.portfolio': 'Portfolio',
+    'nav.journey': 'Background',
     'nav.contact': 'Contact me',
-    'nav.back': 'Portfolio',
-    'subnav.label': 'Project categories',
-    'subnav.reseaux': 'Networking',
-    'subnav.dev': 'Development',
-    'subnav.telecom': 'Telecoms',
-    'subnav.com': 'Communication',
+
+    /* --- Navigation pages projets --- */
+    'pnav.home': 'Home',
+    'pnav.cyber': 'Cybersecurity',
+    'pnav.dev': 'Development',
+    'pnav.reseaux': 'Networking',
+    'pnav.telecom': 'Telecommunications',
+    'pnav.nontech': 'Communication',
+    'pnav.certif': 'Certifications',
 
     /* --- Accueil --- */
-    'hero.kicker': "Welcome! I'm",
-    'hero.role': 'Student in <span>BUT Networks &amp; Telecoms</span>',
-    // 'hero.intro': '...',            ← à compléter au prochain prompt
+    'home.kicker': 'Welcome to my portfolio!',
+    'home.cv': 'Download my CV',
 
     /* --- Titres de sections --- */
     'about.title': 'About me',
-    'about.title2': 'About me',
-    'about.goal.title': 'Internship goal',
-    'journey.title': 'My background',
+    'about.pro.title': 'My professional profile',
+    'about.card1.title': 'About me',
+    'about.card2.title': 'My daily life',
+    'cyber.title': 'Cyber specialisation',
+    'skills.title': 'My skills',
     'portfolio.title': 'My portfolio',
+    'journey.title': 'My background',
     'contact.title': 'Contact me',
     'contact.info': 'Contact information',
 
+    /* --- Filtres compétences --- */
+    'filter.label': 'Filter skills',
+    'filter.all': 'All',
+    'filter.cyber': 'Cybersecurity',
+    'filter.reseaux': 'Networking',
+    'filter.telecom': 'Telecommunications',
+    'filter.dev': 'Development &amp; Sys.',
+
+    /* --- Cartes compétences --- */
+    'skill.flux.t': 'Traffic analysis',      'skill.flux.d': 'Diagnostics with Wireshark.',
+    'skill.audit.t': 'Audit &amp; Scan',     'skill.audit.d': 'Nmap and Nessus tools.',
+    'skill.pentest.t': 'Pentesting',         'skill.pentest.d': 'Penetration testing and vulnerabilities.',
+    'skill.secnet.t': 'Network security',    'skill.secnet.d': 'ACLs, VPN and protocols.',
+    'skill.ccna.t': 'CCNA',                  'skill.ccna.d': 'Cisco certification and protocols.',
+    'skill.switch.t': 'Switching',           'skill.switch.d': 'VLANs, trunking and STP.',
+    'skill.routing.t': 'Cisco routing',      'skill.routing.d': 'RIP, OSPF and static.',
+    'skill.radio.t': 'Antennas &amp; Radio', 'skill.radio.d': 'Propagation studies and RF measurements.',
+    'skill.fiber.t': 'Fibre optics',         'skill.fiber.d': 'Splicing and optical link budgets.',
+    'skill.iot.t': 'IoT &amp; LoRaWAN',      'skill.iot.d': 'Connected objects and long-range networks.',
+    'skill.voip.t': 'IP telephony',          'skill.voip.d': 'SIP/RTP protocols and IP-PBX.',
+    'skill.ad.t': 'Active Directory',        'skill.ad.d': 'Directory and policy management.',
+    'skill.linux.t': 'Linux admin',          'skill.linux.d': 'Bash and DHCP/DNS services.',
+    'skill.web.t': 'Web dev',                'skill.web.d': 'HTML, CSS, JS and Bootstrap.',
+    'skill.docker.t': 'Docker &amp; K8s',    'skill.docker.d': 'Containerisation and orchestration.',
+    'skill.cpp.t': 'C++',                    'skill.cpp.d': 'Systems programming.',
+    'skill.ps.t': 'PowerShell',              'skill.ps.d': 'Scripting and automation.',
+    'skill.py.t': 'Python',                  'skill.py.d': 'Scripting and automation.',
+
     /* --- Cartes portfolio (titres) --- */
-    'card.reseaux.title': 'Networking',
-    'card.dev.title': 'Development',
-    'card.telecom.title': 'Telecommunications',
+    'pf.cyber.t': 'Cybersecurity',
+    'pf.dev.t': 'Development',
+    'pf.reseaux.t': 'Networking',
+    'pf.telecom.t': 'Telecommunications',
+    'pf.nontech.t': 'Communication',
+    'pf.certif.t': 'Certifications',
 
-    /* --- Pages projets (éléments communs) --- */
-    'page.heading': 'Latest<span>Projects!</span>',
-    'page.contact': 'Contact <span>me</span>',
-    'page.reseaux.sub': 'In <span>Networking!</span>',
-    'page.dev.sub': 'In <span>Development!</span>',
-    'page.telecom.sub': 'In <span>Telecommunications!</span>',
-    'page.com.sub': 'In <span>Communication</span>',
-
-    /* --- Textes alternatifs d'images --- */
-    'alt.photoPro': 'Luderic Brosse',
-    'alt.portrait': 'Portrait of Luderic Brosse',
-    'alt.chien': 'Luderic Brosse with his dog',
+    /* --- Pages projets : titres et libellés récurrents --- */
+    'page.cyber.title': 'My Cybersecurity Projects',
+    'page.dev.title': 'My Development Projects',
+    'page.reseaux.title': 'My Networking Projects',
+    'page.telecom.title': 'My Telecommunications Projects',
+    'page.nontech.title': 'My Communication Projects',
+    'page.certif.title': 'My Certifications',
+    'lbl.context': 'Context',
+    'lbl.action': 'Action',
+    'lbl.result': 'Result',
+    'lbl.skills': 'Skills used:',
+    'lbl.skillsFull': 'Full-stack skills used:',
+    'lbl.skillsTech': 'Technical skills used:',
+    'btn.report': 'Download my report',
+    'btn.certificate': 'Download my certificate',
+    'btn.soon': 'Coming soon',
+    'btn.pkt': 'Download my Packet Tracer file',
 
     /* --- Pied de page --- */
     'footer.copy': 'Copyright &copy; 2024 by Luderic BROSSE'

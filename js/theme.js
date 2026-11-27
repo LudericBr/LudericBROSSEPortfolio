@@ -23,7 +23,7 @@
     root.dataset.theme = theme;
     // Couleur de la barre du navigateur mobile
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f7fb' : '#1f242d');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fa' : '#1f242d');
     document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(theme === 'light'));
     });

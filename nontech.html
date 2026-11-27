@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.nontech">Mes Projets en Communication | Luderic Brosse</title>
+  <meta name="description" content="Mes Projets en Communication">
+  <meta name="author" content="Luderic BROSSE">
+  <meta name="theme-color" content="#1f242d">
+  <link rel="icon" href="logo-sm.webp" type="image/webp">
+
+  <!-- Thème posé avant l'affichage (pas de flash) + classe "js" pour les animations -->
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add('js');
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="vendor/boxicons/css/boxicons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header animate-on-load">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Accueil" data-i18n-attr="aria-label:ui.home">
+        <img src="logo-sm.webp" alt="mon logo" class="header-logo-img" width="56" height="56" data-i18n-attr="alt:ui.logoAlt">
+        <span class="logo">Portfolio</span>
+      </a>
+      <nav id="navbar" class="navbar" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+        <a href="index.html" data-i18n="pnav.home">Accueil</a>
+        <a href="cyber.html" data-i18n="pnav.cyber">Cybersécurité</a>
+        <a href="dev.html" data-i18n="pnav.dev">Développement</a>
+        <a href="reseaux.html" data-i18n="pnav.reseaux">Réseaux</a>
+        <a href="telecom.html" data-i18n="pnav.telecom">Télécommunications</a>
+        <a href="nontech.html" class="active" aria-current="page" data-i18n="pnav.nontech">Communication</a>
+        <a href="certification.html" data-i18n="pnav.certif">Certifications</a>
+      </nav>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Choisir la langue" data-i18n-attr="aria-label:ui.lang">
+          <button type="button" data-lang-btn="fr" aria-pressed="true" lang="fr">FR</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false"
+                aria-label="Basculer le thème clair / sombre" title="Basculer le thème clair / sombre"
+                data-i18n-attr="aria-label:ui.theme;title:ui.theme">
+          <i class='bx bx-moon' aria-hidden="true"></i><i class='bx bx-sun' aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn" id="menu-icon" aria-controls="navbar" aria-expanded="false"
+                aria-label="Ouvrir ou fermer le menu" data-i18n-attr="aria-label:ui.menu">
+          <i class='bx bx-menu' aria-hidden="true"></i><i class='bx bx-x' aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="contenue page-hero">
+      <div class="container">
+        <h1 class="title-text" data-i18n="page.nontech.title">Mes Projets en Communication</h1>
+      </div>
+    </section>
+
+    <article class="project"><div class="container project__inner section-animate"><div class="project__media"><img alt="photo cadenas" loading="lazy" src="nontech_files/Cyber.webp"/></div><div class="project__body">
+<h3 data-i18n="nontech.1.title">Sensibilisation à l'E-réputation en Milieu Scolaire</h3>
+<h4 data-i18n="lbl.context">Contexte</h4>
+<p data-i18n="nontech.1.p1">SAÉ de communication : Création d'une intervention pédagogique auprès de collégiens et lycéens concernant l'impact de l'e-réputation.</p>
+<h4 data-i18n="lbl.action">Action</h4>
+<p data-i18n="nontech.1.p2">Conception et animation de supports d'activités adaptés pour sensibiliser un jeune public aux traces numériques.</p>
+<h4 data-i18n="lbl.result">Résultat</h4>
+<p data-i18n="nontech.1.p3">Intervention réussie favorisant l'échange et la prise de conscience des élèves face aux enjeux numériques.</p>
+<div class="button-container">
+<span class="btn btn--static"><i aria-hidden="true" class="bx bx-time-five"></i><span>Note : 12.5/20</span></span>
+</div>
+</div></div></article>
+
+    <article class="project project--reverse"><div class="container project__inner section-animate"><div class="project__media"><img alt="photo carte Lora" loading="lazy" src="nontech_files/interview.webp"/></div><div class="project__body">
+<h3 data-i18n="nontech.2.title">Interview d'un Expert Cybersécurité</h3>
+<h4 data-i18n="lbl.context">Contexte</h4>
+<p data-i18n="nontech.2.p1">SAÉ PPPE : Découverte approfondie des métiers du numérique via la rencontre de professionnels du secteur informatisé.</p>
+<h4 data-i18n="lbl.action">Action</h4>
+<p data-i18n="nontech.2.p2">Préparation de grille d'entretien, réalisation et retranscription formelle d'une interview avec un expert en cybersécurité.</p>
+<h4 data-i18n="lbl.result">Résultat</h4>
+<p data-i18n="nontech.2.p3">Synthèse détaillée du métier, des enjeux et du parcours professionnel retranscrite dans un rapport d'étude documenté.</p>
+<div class="button-container">
+<a class="btn" href="nontech_files/interview.pdf" rel="noopener" target="_blank"><i aria-hidden="true" class="bx bx-download"></i><span data-i18n="btn.report">Télécharger mon rapport</span></a>
+</div>
+</div></div></article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-text">
+      <p data-i18n="footer.copy">Copyright &copy; 2024 par Luderic BROSSE</p>
+    </div>
+  </footer>
+
+  <!-- Bouton de retour en haut -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Revenir en haut" data-i18n-attr="aria-label:ui.toTop">
+    <i class='bx bx-up-arrow-alt' aria-hidden="true"></i>
+  </button>
+</body>
+</html>
